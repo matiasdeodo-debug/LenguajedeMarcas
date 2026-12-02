@@ -1,0 +1,184 @@
+/* ---------- GENERAL ---------- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #0a0a12;
+    color: #f0f0f5;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- 1. MENÚ LATERAL (fixed) ---------- */
+nav {
+    position: fixed;          /* no se mueve al hacer scroll */
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;            /* toda la altura de la ventana */
+    box-sizing: border-box;
+    padding: 25px 20px;
+    background-color: #0a0a12;
+    z-index: 10;
+}
+
+nav p {
+    margin: 0 0 35px 0;
+    color: #ff4f81;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav li {
+    margin-bottom: 26px;
+}
+
+nav a {
+    color: #f0f0f5;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #38e1d0;
+}
+
+/* ---------- MAIN (static: posición normal) ---------- */
+main {
+    position: static;
+    margin-left: 200px;       /* para que el menú no tape el contenido */
+}
+
+/* ---------- 2. PORTADA (relative + absolute) ---------- */
+header#inicio {
+    position: relative;       /* es el padre del absolute */
+    height: 300px;
+    background-color: #2a1b4d;
+}
+
+.portada {
+    position: absolute;
+    left: 30px;
+    bottom: 30px;
+}
+
+.portada h1 {
+    margin: 0 0 8px 0;
+    color: #38e1d0;
+    font-size: 2.2em;
+}
+
+.portada p {
+    margin: 0;
+}
+
+/* ---------- SECCIONES ---------- */
+section {
+    background-color: #121220;
+    border-left: 2px solid #ff4f81;
+    padding-bottom: 30px;
+}
+
+/* ---------- 3. TÍTULOS PEGAJOSOS (sticky) ---------- */
+section h2 {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 0 0 0 -2px;       /* tapa el borde rosa de la sección */
+    padding: 18px 30px;
+    background-color: #121220; /* fondo para tapar lo que pasa por detrás */
+    border-bottom: 2px solid #38e1d0;
+    color: #38e1d0;
+    font-size: 1.5em;
+}
+
+/* ---------- 4. LÍNEA DE TIEMPO ---------- */
+.horario {
+    position: relative;
+    margin: 0;
+    padding: 20px 0 20px 60px;
+    list-style: none;
+}
+
+/* línea vertical */
+.horario::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    bottom: 25px;
+    left: 39px;
+    width: 2px;
+    background-color: #ff4f81;
+}
+
+.horario li {
+    position: relative;
+    padding: 11px 0;
+}
+
+/* punto redondo centrado sobre la línea */
+.horario li::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background-color: #38e1d0;
+}
+
+.horario strong {
+    margin-right: 8px;
+    color: #ff4f81;
+}
+
+/* ---------- 5. ARTISTAS (píldoras) ---------- */
+.cartel {
+    padding: 24px 30px;
+}
+
+.cartel span {
+    display: inline-block;
+    margin: 6px 6px;
+    padding: 9px 20px;
+    border: 2px solid #ff4f81;
+    border-radius: 25px;
+}
+
+.cartel span:first-child {
+    background-color: #ff4f81;
+    font-weight: bold;
+}
+
+/* ---------- 6. PREGUNTAS (altura fija + scroll) ---------- */
+.faq {
+    box-sizing: border-box;
+    height: 170px;
+    margin: 24px 30px 0 30px;
+    padding: 0 18px;
+    overflow-y: auto;
+    background-color: #181830;
+    border: 2px solid #38e1d0;
+}
+
+.faq p {
+    margin: 14px 0;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    padding: 20px 30px;
+    background-color: #0a0a12;
+}
+
+footer p {
+    margin: 0;
+}
