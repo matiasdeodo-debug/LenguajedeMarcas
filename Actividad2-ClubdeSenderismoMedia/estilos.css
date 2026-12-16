@@ -1,0 +1,429 @@
+/* Club de Senderismo Monte Verde
+   Actividad: Web responsive con media queries
+   Enfoque mobile first: estilos base para móvil y mejoras desde 768px y 992px.
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+}
+
+body {
+    margin: 0;
+    background: #e9efe9;
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    background: #fff;
+}
+
+header {
+    position: relative;
+    min-height: 145px;
+    padding: 24px 16px;
+    background: #2f5d46;
+    color: #fff;
+}
+
+header h1 {
+    max-width: 100%;
+    margin: 0 76px 8px 0;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    line-height: 1.15;
+}
+
+header p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.sello {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    padding: 4px;
+    border-radius: 50%;
+    background: #f08a24;
+    color: #222;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1.15;
+    text-align: center;
+}
+
+nav {
+    position: static;
+    z-index: 100;
+    padding: 0;
+    background: #2f5d46;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    width: 100%;
+}
+
+nav a {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #f08a24;
+    color: #222;
+}
+
+section {
+    padding: 24px 16px;
+    border-bottom: 1px solid #e1e8e1;
+    scroll-margin-top: 70px;
+}
+
+section h2 {
+    margin: 0 0 16px;
+    color: #2f5d46;
+    font-size: 1.5rem;
+}
+
+#inicio p {
+    max-width: 45rem;
+    margin-bottom: 5px;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 12px 0 8px;
+}
+
+.tarjeta {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 300px;
+    padding: 0 0 16px;
+    overflow: hidden;
+    border: 1px solid #d7e0d7;
+    border-radius: 5px;
+    background: #fff;
+    text-align: left;
+}
+
+.tarjeta .foto {
+    width: 100%;
+    height: 135px;
+}
+
+.foto-pinar {
+    background: #8fb996;
+}
+
+.foto-mirador {
+    background: #a7c5d9;
+}
+
+.foto-barranco {
+    background: #e5c07b;
+}
+
+.nivel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    max-width: calc(100% - 20px);
+    overflow: hidden;
+    border-radius: 14px;
+    padding: 4px 12px;
+    background: #f08a24;
+    color: #222;
+    font-size: 13px;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tarjeta h3,
+.tarjeta p {
+    margin-right: 15px;
+    margin-left: 15px;
+}
+
+.tarjeta h3 {
+    margin-top: 14px;
+    margin-bottom: 8px;
+    color: #2f5d46;
+    font-size: 19px;
+}
+
+.tarjeta p {
+    margin-top: 0;
+    font-size: 14px;
+}
+
+.tarjeta.central {
+    position: relative;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 20px 0 5px;
+}
+
+.polaroid {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid #ddd;
+    background: #fff;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.foto-galeria {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.polaroid p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.caja-opiniones {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    height: 170px;
+    overflow-y: auto;
+    border: 1px solid #cbd8cb;
+    padding: 8px 14px;
+    background: #f8faf8;
+}
+
+.opinion {
+    padding: 8px 2px;
+    border-bottom: 1px solid #dce5dc;
+}
+
+.opinion:last-child {
+    border-bottom: 0;
+}
+
+.opinion h3 {
+    display: inline;
+    margin: 0 8px 0 0;
+    color: #2f5d46;
+    font-size: 16px;
+}
+
+.opinion p {
+    display: inline;
+    margin: 0;
+    font-size: 14px;
+}
+
+footer {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 16px;
+    background: #2f5d46;
+    color: #fff;
+}
+
+footer p {
+    margin: 0;
+}
+
+.subir {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 5px;
+    background: #f08a24;
+    color: #222;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.subir:hover {
+    background: #2f5d46;
+    color: #fff;
+}
+
+/* TABLET: desde 768px */
+@media (min-width: 768px) {
+    header {
+        padding: 30px 28px;
+    }
+
+    .sello {
+        top: 16px;
+        right: 16px;
+        width: 84px;
+        height: 84px;
+        padding: 6px;
+        font-size: 13px;
+    }
+
+    header h1 {
+        margin-right: 110px;
+    }
+
+    header p {
+        font-size: 18px;
+    }
+
+    nav {
+        position: sticky;
+        top: 0;
+    }
+
+    nav ul {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    nav li {
+        width: auto;
+    }
+
+    nav a {
+        width: auto;
+        padding: 15px 20px;
+    }
+
+    section {
+        padding: 28px;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .tarjeta.central {
+        top: 0;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .caja-opiniones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+        height: auto;
+        overflow: visible;
+    }
+
+    .subir {
+        right: 20px;
+        bottom: 20px;
+    }
+
+    footer {
+        padding: 20px 28px;
+    }
+}
+
+/* ESCRITORIO: desde 992px */
+@media (min-width: 992px) {
+    nav ul {
+        justify-content: center;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .tarjeta.central {
+        top: -12px;
+        box-shadow: 0 7px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .galeria {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .polaroid {
+        transform: none;
+    }
+
+    .caja-opiniones {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 18px;
+    }
+}
+
+/* El efecto hover de las polaroids solo se aplica con ratón. */
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+    .polaroid:hover {
+        z-index: 10;
+        transform: translateY(-6px);
+        box-shadow: 0 9px 18px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* Extra opcional de la actividad. */
+@media print {
+    nav,
+    .subir {
+        display: none;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .contenedor,
+    footer {
+        max-width: 100%;
+    }
+}
